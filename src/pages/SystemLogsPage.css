@@ -96,7 +96,7 @@
   font-size: 12px;
   padding: 2px 8px;
   border-radius: 4px;
-  background: #fbeecb;
+  background: #e0e7ff;
   color: #3730a3;
 }
 
@@ -173,7 +173,7 @@
 }
 
 .amount-positive {
-  color: #d99e1e;
+  color: #4338ca;
 }
 
 .amount-negative {
@@ -248,8 +248,8 @@
 }
 
 .referral-item:nth-child(3) .referral-rank {
-  background: #fbeecb;
-  color: #b8841a;
+  background: #e0e7ff;
+  color: #4338ca;
 }
 
 .ref-user {
@@ -297,7 +297,7 @@
 
 .progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary-color), #f6c34a);
+  background: linear-gradient(90deg, var(--primary-color), #6366f1);
   border-radius: 4px;
   transition: width 0.5s ease;
 }

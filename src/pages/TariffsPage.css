@@ -100,7 +100,7 @@
 .form-input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(240, 180, 41, 0.1);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
 .form-textarea {
@@ -119,7 +119,7 @@
 .form-textarea:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(240, 180, 41, 0.1);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
 .form-toggles {
@@ -166,7 +166,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #f0b429 0%, #d99e1e 100%);
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
   color: white;
   border: none;
 }
@@ -294,7 +294,7 @@
 .tariff-coins-icon {
   width: 0.875rem;
   height: 0.875rem;
-  color: #f0b429;
+  color: #4f46e5;
 }
 
 .tariff-description {
@@ -314,7 +314,7 @@
   font-size: 0.6875rem;
   font-weight: 600;
   padding: 0.125rem 0.5rem;
-  background: rgba(240, 180, 41, 0.15);
+  background: rgba(79, 70, 229, 0.15);
   color: var(--primary);
   border-radius: 0.25rem;
 }

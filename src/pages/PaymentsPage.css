@@ -15,7 +15,7 @@
 .page-title-icon {
   width: 32px;
   height: 32px;
-  color: var(--primary-color, #d99e1e);
+  color: var(--primary-color, #4338ca);
 }
 
 .page-title {
@@ -51,14 +51,14 @@
 }
 
 .filter-tab:hover {
-  border-color: var(--primary-color, #d99e1e);
-  color: var(--primary-color, #d99e1e);
+  border-color: var(--primary-color, #4338ca);
+  color: var(--primary-color, #4338ca);
 }
 
 .filter-tab.active {
-  background: var(--primary-color, #d99e1e);
+  background: var(--primary-color, #4338ca);
   color: white;
-  border-color: var(--primary-color, #d99e1e);
+  border-color: var(--primary-color, #4338ca);
 }
 
 .search-bar {
@@ -181,8 +181,8 @@
 }
 
 .status-approved {
-  background: #fbeecb;
-  color: #7d5a12;
+  background: #e0e7ff;
+  color: #3730a3;
 }
 
 .status-rejected {
@@ -199,7 +199,7 @@
 }
 
 .btn-approve {
-  background: #d99e1e !important;
+  background: #4338ca !important;
   color: white !important;
   font-size: 12px !important;
   display: flex;
@@ -208,7 +208,7 @@
 }
 
 .btn-approve:hover {
-  background: #b8841a !important;
+  background: #4338ca !important;
 }
 
 .col-actions .btn-destructive {
