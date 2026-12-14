@@ -297,7 +297,7 @@
 
 .progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary-color), #6366f1);
+  background: var(--primary-color);
   border-radius: 4px;
   transition: width 0.5s ease;
 }

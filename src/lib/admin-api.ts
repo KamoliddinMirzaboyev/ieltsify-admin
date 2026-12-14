@@ -157,6 +157,29 @@ export const adminUsersApi = {
     }
   },
 
+  setRole: async (userId: string, role: 'user' | 'teacher' | 'admin'): Promise<EdgeFunctionResponse<unknown>> => {
+    try {
+      const data = await apiClient.post<RawApiResponse<unknown>>("/admin-dashboard/users/role/", { user_id: userId, role });
+      return { success: data.success, data: data.data || {}, error: data.error };
+    } catch (err) {
+      return { success: false, data: {}, error: getErrorMessage(err) };
+    }
+  },
+
+  createTeacher: async (payload: {
+    email: string;
+    password: string;
+    first_name?: string;
+    last_name?: string;
+  }): Promise<EdgeFunctionResponse<unknown>> => {
+    try {
+      const data = await apiClient.post<RawApiResponse<unknown>>("/admin-dashboard/users/create-teacher/", payload);
+      return { success: data.success, data: data.data || {}, error: data.error };
+    } catch (err) {
+      return { success: false, data: {}, error: getErrorMessage(err) };
+    }
+  },
+
   toggleSubscription: async (
     userId: string,
     planType: string,

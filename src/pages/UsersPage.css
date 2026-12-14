@@ -380,4 +380,6 @@
 }
 
 /* Mobile: keep all columns (incl. actions) — table scrolls horizontally
-   instead of hiding the coin/subscription controls. */
+   instead of hiding the coin/subscription controls. */.role-teacher { background: #e0e7ff; color: #3730a3; }
+.role-select { height: 34px; border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; background: var(--card); color: var(--foreground); }
+.page-title-section { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }

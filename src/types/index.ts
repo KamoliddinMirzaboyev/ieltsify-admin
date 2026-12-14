@@ -256,7 +256,7 @@ export interface UserProfile {
   email?: string;
   first_name?: string;
   last_name?: string;
-  role: 'user' | 'admin' | 'super_admin';
+  role: 'user' | 'teacher' | 'admin' | 'super_admin';
   full_name?: string;
   avatar_url?: string;
   current_band?: number;

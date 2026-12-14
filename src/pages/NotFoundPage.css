@@ -30,10 +30,7 @@
   font-weight: 800;
   line-height: 1;
   margin: 0;
-  background: linear-gradient(to right, hsl(var(--primary)), hsl(var(--primary-foreground)));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: hsl(var(--primary));
   margin-bottom: 1rem;
 }
 

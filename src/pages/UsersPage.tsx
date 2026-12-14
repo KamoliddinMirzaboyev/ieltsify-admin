@@ -49,6 +49,11 @@ export default function UsersPage() {
   const [subAction, setSubAction] = useState<'activate' | 'cancel'>('activate');
   const [subProcessing, setSubProcessing] = useState(false);
 
+  // Teacher modal
+  const [teacherOpen, setTeacherOpen] = useState(false);
+  const [teacherForm, setTeacherForm] = useState({ email: '', password: '', first_name: '', last_name: '' });
+  const [teacherBusy, setTeacherBusy] = useState(false);
+
   const fetchUsers = useCallback(async () => {
     try {
       setLoading(true);
@@ -159,6 +164,34 @@ export default function UsersPage() {
     return new Date(date).toLocaleDateString('uz-UZ', { year: 'numeric', month: 'short', day: 'numeric' });
   };
 
+  const roleLabel = (role: string) =>
+    role === 'admin' ? 'Admin' : role === 'super_admin' ? 'Super Admin' : role === 'teacher' ? "O'qituvchi" : 'User';
+
+  const handleRoleChange = async (user: UserProfile, role: 'user' | 'teacher' | 'admin') => {
+    const res = await adminUsersApi.setRole(user.id, role);
+    if (res.success) {
+      toast.success(`Rol o'zgartirildi: ${roleLabel(role)}`);
+      setSelectedUser({ ...user, role });
+      fetchUsers();
+    } else {
+      toast.error(res.error || "Rolni o'zgartirib bo'lmadi");
+    }
+  };
+
+  const handleCreateTeacher = async () => {
+    setTeacherBusy(true);
+    const res = await adminUsersApi.createTeacher(teacherForm);
+    setTeacherBusy(false);
+    if (res.success) {
+      toast.success("O'qituvchi yaratildi. U teacher panelga shu email va parol bilan kiradi.");
+      setTeacherOpen(false);
+      setTeacherForm({ email: '', password: '', first_name: '', last_name: '' });
+      fetchUsers();
+    } else {
+      toast.error(res.error || "Yaratib bo'lmadi");
+    }
+  };
+
   const getActiveSubscription = (user: UserProfile) => {
     return user.user_subscriptions?.find(s => s.status === 'active');
   };
@@ -173,6 +206,9 @@ export default function UsersPage() {
             <p className="page-subtitle">Barcha foydalanuvchilarni boshqarish</p>
           </div>
         </div>
+        <Button onClick={() => setTeacherOpen(true)}>
+          <Plus size={16} /> O'qituvchi qo'shish
+        </Button>
       </div>
 
       <div className="users-layout">
@@ -235,7 +271,7 @@ export default function UsersPage() {
                     </div>
                     <div>
                       <span className={`role-badge role-${user.role}`}>
-                        {user.role === 'admin' ? 'Admin' : user.role === 'super_admin' ? 'Super Admin' : 'User'}
+                        {roleLabel(user.role)}
                       </span>
                     </div>
                     <div>
@@ -308,8 +344,20 @@ export default function UsersPage() {
                     <h3>{getUserDisplayName(selectedUser)}</h3>
                     <p>@{selectedUser.username}</p>
                     <span className={`role-badge role-${selectedUser.role}`}>
-                      {selectedUser.role}
+                      {roleLabel(selectedUser.role)}
                     </span>
+                    <div style={{ marginTop: 8 }}>
+                      <label style={{ fontSize: 12, display: 'block', marginBottom: 4 }}>Rol</label>
+                      <select
+                        className="role-select"
+                        value={selectedUser.role === 'super_admin' ? 'admin' : selectedUser.role}
+                        onChange={(e) => void handleRoleChange(selectedUser, e.target.value as 'user' | 'teacher' | 'admin')}
+                      >
+                        <option value="user">User</option>
+                        <option value="teacher">O'qituvchi</option>
+                        <option value="admin">Admin</option>
+                      </select>
+                    </div>
                     {selectedUser.is_vip && (
                       <span className="vip-badge">
                         <Star size={12} /> VIP
@@ -392,6 +440,28 @@ export default function UsersPage() {
           </Card>
         </div>
       </div>
+
+      {teacherOpen && (
+        <div className="modal-overlay" onClick={() => setTeacherOpen(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h3>Yangi o'qituvchi</h3>
+            <div className="form-field"><label>Email</label>
+              <Input type="email" value={teacherForm.email} onChange={(e) => setTeacherForm({ ...teacherForm, email: e.target.value })} /></div>
+            <div className="form-field"><label>Parol (kamida 8 belgi)</label>
+              <Input type="password" value={teacherForm.password} onChange={(e) => setTeacherForm({ ...teacherForm, password: e.target.value })} /></div>
+            <div className="form-field"><label>Ism</label>
+              <Input value={teacherForm.first_name} onChange={(e) => setTeacherForm({ ...teacherForm, first_name: e.target.value })} /></div>
+            <div className="form-field"><label>Familiya</label>
+              <Input value={teacherForm.last_name} onChange={(e) => setTeacherForm({ ...teacherForm, last_name: e.target.value })} /></div>
+            <div className="modal-actions">
+              <Button variant="ghost" onClick={() => setTeacherOpen(false)}>Bekor qilish</Button>
+              <Button onClick={() => void handleCreateTeacher()} disabled={teacherBusy || !teacherForm.email || teacherForm.password.length < 8}>
+                {teacherBusy ? <Loader2 className="animate-spin" size={16} /> : null} Yaratish
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Coin Modal */}
       {coinModal.open && (
