@@ -11,8 +11,7 @@
 .modal-backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
+  background-color: rgba(9, 9, 11, 0.65);
 }
 
 .modal-content {
@@ -22,9 +21,8 @@
   max-width: 28rem;
   background-color: var(--card);
   border: 1px solid var(--border);
-  border-radius: 1rem;
-  padding: 1.5rem;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-radius: 8px;
+  padding: 1.25rem;
 }
 
 .modal-header {
@@ -45,18 +43,18 @@
 }
 
 .modal-icon.danger {
-  background-color: rgba(239, 68, 68, 0.1);
+  background-color: rgba(220, 38, 38, 0.1);
   color: var(--destructive);
 }
 
 .modal-icon.warning {
-  background-color: rgba(245, 158, 11, 0.1);
-  color: #f59e0b;
+  background-color: rgba(67, 56, 202, 0.1);
+  color: #4338ca;
 }
 
 .modal-icon.info {
-  background-color: rgba(246, 195, 74, 0.1);
-  color: #6366f1;
+  background-color: rgba(67, 56, 202, 0.1);
+  color: #4338ca;
 }
 
 .modal-close-btn {

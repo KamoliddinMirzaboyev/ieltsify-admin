@@ -8,6 +8,7 @@ import type { ReadingTest, PaginatedResponse } from '@/types';
 import { toast } from 'sonner';
 import ConfirmModal from '@/components/ui/ConfirmModal';
 import './ReadingPage.css';
+import { formatDate } from '@/lib/format';
 
 export default function ReadingPage() {
   const [passages, setPassages] = useState<ReadingTest[]>([]);
@@ -147,7 +148,7 @@ export default function ReadingPage() {
         <div className="page-title-content">
           <BookOpen className="page-title-icon" />
           <div>
-            <h1 className="page-title">Reading Passage Manager</h1>
+            <h1 className="page-title">Reading testlar</h1>
             <p className="page-subtitle">Reading mock test uchun HTML fayllar yuklang</p>
           </div>
         </div>
@@ -159,7 +160,7 @@ export default function ReadingPage() {
           onClick={() => setShowForm(!showForm)}
         >
           <Plus className="collapse-icon" />
-          <span>Yangi Reading Passage</span>
+          <span>Yangi Reading passage</span>
         </button>
 
         {showForm && (
@@ -243,7 +244,7 @@ export default function ReadingPage() {
         ) : passages.length === 0 ? (
           <div className="empty-state" style={{ textAlign: 'center', padding: '3rem', background: 'var(--card)', borderRadius: '0.75rem', border: '1px solid var(--border)' }}>
             <BookOpen className="mx-auto text-muted-foreground mb-3" size={48} />
-            <h3 className="text-lg font-medium">Hozircha reading passagelar yo'q</h3>
+            <h3 className="text-lg font-medium">Hozircha Reading passage'lar yo'q</h3>
             <p className="text-muted-foreground">Yangi passage qo'shish uchun yuqoridagi tugmani bosing</p>
           </div>
         ) : (
@@ -257,7 +258,7 @@ export default function ReadingPage() {
                   <div className="passage-details">
                     <h3>{passage.title}</h3>
                     <div className="passage-meta">
-                      <span>{new Date(passage.created_at).toLocaleDateString('uz-UZ')}</span>
+                      <span>{formatDate(passage.created_at)}</span>
                       <span>•</span>
                       <span className={passage.is_active ? 'status-active' : 'status-inactive'}>
                         {passage.is_active ? 'Faol' : 'Nofaol'}

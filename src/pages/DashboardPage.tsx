@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { adminDashboardApi } from '@/lib/admin-api';
 import { getErrorMessage } from '@/types';
-import type { AdminDashboardOverview } from '@/types';
+import type { AdminDashboardContent, AdminDashboardOverview } from '@/types';
 import {
   Users, Crown, DollarSign, Clock, Activity,
   TrendingUp, ArrowUpRight, LayoutGrid, AlertCircle, RefreshCw,
@@ -11,10 +11,12 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import './DashboardPage.css';
+import { formatDate } from '@/lib/format';
 
 export default function DashboardPage() {
   const navigate = useNavigate();
   const [overview, setOverview] = useState<AdminDashboardOverview | null>(null);
+  const [content, setContent] = useState<AdminDashboardContent | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -25,6 +27,7 @@ export default function DashboardPage() {
       const response = await adminDashboardApi.getStats();
       if (response.success && response.data) {
         setOverview(response.data.overview);
+        setContent(response.data.content);
       } else {
         setError(response.error || 'Dashboard ma\'lumotlarini yuklashda xatolik');
       }
@@ -43,7 +46,7 @@ export default function DashboardPage() {
 
   const mainStats = [
     {
-      title: 'FOYDALANUVCHILAR',
+      title: 'Foydalanuvchilar',
       value: overview?.total_users?.toLocaleString() || '0',
       change: overview?.today_active_users ? `${overview.today_active_users} bugun` : '0',
       trend: 'up' as const,
@@ -51,31 +54,31 @@ export default function DashboardPage() {
       color: 'blue'
     },
     {
-      title: 'AKTIV OBUNALAR',
+      title: 'Faol obunalar',
       value: overview?.active_subscriptions?.toLocaleString() || '0',
       icon: Crown,
       color: 'yellow'
     },
     {
-      title: 'TARQATILGAN COINLAR',
+      title: 'Tarqatilgan coinlar',
       value: overview?.total_coins_distributed?.toLocaleString() || '0',
       icon: DollarSign,
       color: 'green'
     },
     {
-      title: 'KUTILAYOTGAN TO\'LOVLAR',
+      title: 'Kutilayotgan to\'lovlar',
       value: overview?.pending_payments?.toString() || '0',
       icon: Clock,
       color: 'orange'
     },
     {
-      title: 'BUGUNGI FAOLLAR',
+      title: 'Bugungi faollar',
       value: overview?.today_active_users?.toLocaleString() || '0',
       icon: Activity,
       color: 'purple'
     },
     {
-      title: 'COINLAR (muomalada)',
+      title: 'Muomaladagi coinlar',
       value: overview?.total_coins_in_circulation?.toLocaleString() || '0',
       icon: TrendingUp,
       color: 'indigo'
@@ -83,18 +86,18 @@ export default function DashboardPage() {
   ];
 
   const resourceStats = [
-    { key: 'reading', title: 'READING TESTLAR', icon: BookOpen, color: 'purple' },
-    { key: 'listening', title: 'LISTENING TESTLAR', icon: Headphones, color: 'indigo' },
-    { key: 'writing', title: 'WRITING TASKLAR', icon: PenTool, color: 'orange' },
-    { key: 'articles', title: 'MAQOLALAR', icon: FileText, color: 'pink' },
-    { key: 'vocabulary', title: 'VOCABULARY', icon: BookMarked, color: 'green' },
+    { key: 'reading' as const, title: 'Reading testlar', icon: BookOpen, color: 'purple' },
+    { key: 'listening' as const, title: 'Listening', icon: Headphones, color: 'indigo' },
+    { key: 'writing' as const, title: 'Writing vazifalar', icon: PenTool, color: 'orange' },
+    { key: 'articles' as const, title: 'Maqolalar', icon: FileText, color: 'pink' },
+    { key: 'vocabulary' as const, title: "Lug'at so'zlari", icon: BookMarked, color: 'green' },
   ];
 
   if (loading) {
     return (
       <div className="dashboard">
         <div className="dashboard-header">
-          <h1>Admin Dashboard</h1>
+          <h1>Bosh sahifa</h1>
           <p>IELTSIFY platformasi statistikasi yuklanmoqda...</p>
         </div>
         <div className="stats-grid main-stats">
@@ -129,18 +132,18 @@ export default function DashboardPage() {
     <div className="dashboard">
       <div className="dashboard-header">
         <div>
-          <h1>Admin Dashboard</h1>
+          <h1>Bosh sahifa</h1>
           <p>IELTSIFY platformasi holati va statistikasi</p>
         </div>
         <div className="date-badge">
-          <span>{new Date().toLocaleDateString('uz-UZ', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+          <span>{formatDate(new Date())}</span>
         </div>
       </div>
 
       <div className="section-container">
         <div className="section-title">
           <TrendingUp size={20} />
-          <h2>Asosiy Ko'rsatkichlar</h2>
+          <h2>Asosiy ko'rsatkichlar</h2>
         </div>
         <div className="stats-grid main-stats">
           {mainStats.map((stat) => {
@@ -171,7 +174,7 @@ export default function DashboardPage() {
       <div className="section-container">
         <div className="section-title">
           <LayoutGrid size={20} />
-          <h2>O'quv Resurslari</h2>
+          <h2>O'quv resurslari</h2>
         </div>
         <div className="stats-grid resources-stats">
           {resourceStats.map((meta) => {
@@ -181,7 +184,7 @@ export default function DashboardPage() {
                 <CardHeader className="stat-card-header">
                   <div>
                     <div className="stat-title">{meta.title}</div>
-                    <div className="stat-main-value">--</div>
+                    <div className="stat-main-value">{content ? content[meta.key].toLocaleString() : '—'}</div>
                   </div>
                   <div className={`stat-icon-wrapper bg-${meta.color}`}>
                     <Icon className={`stat-icon text-${meta.color}`} />

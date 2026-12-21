@@ -17,6 +17,7 @@ import type {
 /** Loose shape of the Django /admin-dashboard/ payload (pre-mapping). */
 interface DjangoDashboardRaw {
   overview?: { total_users?: number };
+  content_statistics?: Record<string, number>;
   subscription_statistics?: {
     total_subscriptions?: number;
     active_subscriptions?: number;
@@ -61,6 +62,13 @@ export const adminDashboardApi = {
               (d.financial_statistics?.total_payments || 0) -
               (d.financial_statistics?.successful_payments || 0),
             today_active_users: d.usage_statistics?.active_users_today || 0,
+          },
+          content: {
+            reading: d.content_statistics?.reading_passages || 0,
+            listening: (d.content_statistics?.listening_tests || 0) + (d.content_statistics?.listening_materials || 0),
+            writing: d.content_statistics?.writing_tasks || 0,
+            articles: d.content_statistics?.smart_articles || 0,
+            vocabulary: d.content_statistics?.vocabulary_words || 0,
           },
           subscriptions: {
             total: d.subscription_statistics?.total_subscriptions || 0,

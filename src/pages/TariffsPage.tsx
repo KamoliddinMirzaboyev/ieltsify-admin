@@ -23,6 +23,14 @@ const emptyForm: SubscriptionPlanWrite = {
   is_active: true,
 };
 
+const durationLabel = (days: number) => {
+  if (days >= 3650) return 'Muddatsiz';
+  if (days === 7) return '1 hafta';
+  if (days === 30) return '1 oy';
+  if (days === 365) return '1 yil';
+  return `${days} kun`;
+};
+
 const formatUzs = (value: number) =>
   new Intl.NumberFormat('uz-UZ').format(value) + " so'm";
 
@@ -383,18 +391,18 @@ export default function TariffsPage() {
                     <h3 className="tariff-name">{plan.name}</h3>
                     <span className="tariff-code">{plan.code}</span>
                   </div>
-                  <span className={plan.is_active ? 'status-active' : 'status-inactive'}>
+                  <span className={`pill ${plan.is_active ? 'pill-success' : 'pill-muted'}`}>
                     {plan.is_active ? 'Faol' : 'Nofaol'}
                   </span>
                 </div>
 
                 <div className="tariff-price">{formatUzs(plan.price_uzs)}</div>
                 <div className="tariff-meta">
-                  <span>{plan.duration_label || `${plan.duration_days} kun`}</span>
+                  <span>{durationLabel(plan.duration_days)}</span>
                   {plan.included_coins > 0 && (
                     <span className="tariff-coins">
                       <Coins className="tariff-coins-icon" />
-                      {plan.included_coins}
+                      {plan.included_coins} coin
                     </span>
                   )}
                 </div>
@@ -404,9 +412,9 @@ export default function TariffsPage() {
                 )}
 
                 <div className="tariff-flags">
-                  {plan.is_unlimited_reading && <span className="tariff-flag">∞ Reading</span>}
-                  {plan.is_unlimited_listening && <span className="tariff-flag">∞ Listening</span>}
-                  {plan.is_unlimited_vocab && <span className="tariff-flag">∞ Vocab</span>}
+                  {plan.is_unlimited_reading && <span className="tariff-flag">Cheksiz Reading</span>}
+                  {plan.is_unlimited_listening && <span className="tariff-flag">Cheksiz Listening</span>}
+                  {plan.is_unlimited_vocab && <span className="tariff-flag">Cheksiz Vocabulary</span>}
                 </div>
 
                 <div className="tariff-actions">

@@ -8,8 +8,10 @@ import {
   Users,
   BookOpen,
   Headphones,
-  FileStack,
+  Library,
   CreditCard,
+  Wallet,
+  ScrollText,
   User,
   Sun,
   Moon,
@@ -19,17 +21,38 @@ import {
 } from 'lucide-react';
 import './AdminLayout.css';
 
-const menuItems = [
-  { key: '/', icon: LayoutDashboard, label: 'Dashboard' },
-  { key: '/users', icon: Users, label: 'Foydalanuvchilar' },
-  { key: '/payments', icon: FileStack, label: 'To\'lov So\'rovlari' },
-  { key: '/tariffs', icon: CreditCard, label: 'Tariflar' },
-  { key: '/reading', icon: BookOpen, label: 'Reading' },
-  { key: '/listening', icon: Headphones, label: 'Listening' },
-  { key: '/resources', icon: FileStack, label: 'Resource Manager' },
-  { key: '/system-logs', icon: LayoutDashboard, label: 'Tizim Loglari' },
-  { key: '/profile', icon: User, label: 'Profile' },
+const menuSections = [
+  {
+    title: 'Asosiy',
+    items: [
+      { key: '/', icon: LayoutDashboard, label: 'Bosh sahifa' },
+      { key: '/users', icon: Users, label: 'Foydalanuvchilar' },
+    ],
+  },
+  {
+    title: 'Moliya',
+    items: [
+      { key: '/payments', icon: Wallet, label: "To'lov so'rovlari" },
+      { key: '/tariffs', icon: CreditCard, label: 'Tariflar' },
+    ],
+  },
+  {
+    title: 'Kontent',
+    items: [
+      { key: '/reading', icon: BookOpen, label: 'Reading testlar' },
+      { key: '/listening', icon: Headphones, label: 'Listening testlar' },
+      { key: '/resources', icon: Library, label: 'Resurslar' },
+    ],
+  },
+  {
+    title: 'Tizim',
+    items: [
+      { key: '/system-logs', icon: ScrollText, label: 'Tizim loglari' },
+      { key: '/profile', icon: User, label: 'Profil' },
+    ],
+  },
 ];
+const menuItems = menuSections.flatMap((s) => s.items);
 
 export default function AdminLayout() {
   const [collapsed, setCollapsed] = useState(false);
@@ -56,23 +79,29 @@ export default function AdminLayout() {
 
         <nav className="sidebar-nav">
           <div className="sidebar-nav-list">
-            {menuItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = location.pathname === item.key;
-              return (
-                <button
-                  key={item.key}
-                  onClick={() => {
-                    navigate(item.key);
-                    setMobileOpen(false);
-                  }}
-                  className={`sidebar-nav-item ${isActive ? 'active' : ''}`}
-                >
-                  <Icon className="sidebar-nav-icon" />
-                  {!collapsed && <span className="sidebar-nav-label">{item.label}</span>}
-                </button>
-              );
-            })}
+            {menuSections.map((section) => (
+              <div key={section.title} className="sidebar-nav-group">
+                <div className="sidebar-section">{section.title}</div>
+                {section.items.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = location.pathname === item.key;
+                  return (
+                    <button
+                      key={item.key}
+                      onClick={() => {
+                        navigate(item.key);
+                        setMobileOpen(false);
+                      }}
+                      className={`sidebar-nav-item ${isActive ? 'active' : ''}`}
+                      title={collapsed ? item.label : undefined}
+                    >
+                      <Icon className="sidebar-nav-icon" />
+                      {!collapsed && <span className="sidebar-nav-label">{item.label}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </nav>
       </aside>
@@ -99,6 +128,10 @@ export default function AdminLayout() {
             <Menu />
           </Button>
 
+          <span className="header-title">
+            {menuItems.find((m) => m.key === location.pathname)?.label ?? ''}
+          </span>
+
           <div className="header-actions">
             <Button variant="ghost" size="icon" onClick={toggleTheme}>
               {theme === 'dark' ? <Sun /> : <Moon />}
@@ -113,7 +146,7 @@ export default function AdminLayout() {
               </span>
             </div>
 
-            <Button variant="ghost" size="icon" onClick={handleLogout} title="Logout">
+            <Button variant="ghost" size="icon" onClick={handleLogout} title="Chiqish">
               <LogOut />
             </Button>
           </div>

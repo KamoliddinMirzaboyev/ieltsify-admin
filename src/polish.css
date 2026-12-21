@@ -1,49 +1,124 @@
-/* Admin design polish: calm, neutral, one accent (indigo). Loaded after page CSS so it wins. */
-body .sidebar { width: 248px; background: var(--card); border-right: 1px solid var(--border); box-shadow: none; }
-body .sidebar.collapsed { width: 72px; }
-body .main-content.sidebar-expanded { margin-left: 248px; }
-body .sidebar-logo { height: 64px; padding: 0 20px; display: flex; align-items: center; background: none; border-bottom: 1px solid var(--border); }
-body .sidebar-logo-img { height: 30px; width: auto; max-width: 100%; background: none; border-radius: 0; box-shadow: none; }
-body .sidebar-nav { padding: 12px 12px; }
-body .sidebar-nav-list { gap: 2px; }
-body .sidebar-nav-item { height: 40px; padding: 0 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--muted-foreground); background: none; box-shadow: none; border: 0; }
-body .sidebar-nav-item:hover { background: var(--accent); color: var(--foreground); }
-body .sidebar-nav-item.active { background: #eef2ff; color: #4338ca; box-shadow: none; font-weight: 600; }
-body .dark .sidebar-nav-item.active { background: rgba(99,102,241,.16); color: #a5b4fc; }
-body .sidebar-nav-item.active::before, body .sidebar-nav-item.active::after { display: none; }
-body .header { height: 64px; background: var(--card); border-bottom: 1px solid var(--border); box-shadow: none; }
-body .page-content { padding: 28px; max-width: 1280px; margin: 0 auto; }
+/* Admin design layer: flat, sharp, compact, neutral with one indigo accent. */
 
-/* Cards: flat with a hairline border, no coloured left bars */
-body .stat-card { border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: 0 1px 2px rgba(16,24,40,.04); padding: 20px; }
-body .stat-card::before { display: none; }
-body .stat-card:hover { transform: none; border-color: #c7d2fe; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
-body .stat-title { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-foreground); }
-body .stat-main-value { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
-body .dashboard-header h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
-body .section-title h2 { font-size: 15px; font-weight: 700; }
-body .date-badge { border-radius: 8px; font-size: 13px; }
-
-/* Buttons and inputs */
-body button[class*="btn-primary"], body .btn-primary { background: #4f46e5; color: #fff; border-radius: 8px; font-weight: 600; }
-body button[class*="btn-primary"]:hover, body .btn-primary:hover { background: #4338ca; }
-body input, body select, body textarea { border-radius: 8px; }
-body input:focus, body select:focus, body textarea:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.18); }
-body table { border-collapse: collapse; }
-body thead th { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-foreground); background: var(--muted); }
-body tbody tr:hover { background: var(--accent); }
-body .sidebar-nav-item.active { background-image: none !important; }
-body .sidebar-logo, body .sidebar-logo-content { background: transparent !important; }
-body .sidebar-logo-img { mix-blend-mode: multiply; }
-body .dark .sidebar-logo-img { mix-blend-mode: normal; filter: brightness(1.1); }
-
+/* ---------- Layout ---------- */
+body .sidebar, body .sidebar:not(.collapsed) { width: 232px; background: var(--card); border-right: 1px solid var(--border); box-shadow: none; }
+body .sidebar.collapsed { width: 68px; }
 body .main-content { min-width: 0; }
-body .page-content { min-width: 0; overflow-x: auto; }
-body .sidebar { width: 248px; }
-body .sidebar.collapsed { width: 72px; }
-body .page-content { width: auto; max-width: min(1280px, 100%); box-sizing: border-box; flex: 1 1 auto; align-self: stretch; }
-body .sidebar-logo-img { height: 34px; }
-body.dark .sidebar-logo-img, .dark .sidebar-logo-img { background: #fff !important; padding: 3px 8px; border-radius: 8px; filter: none; mix-blend-mode: normal; }
-/* Dark mode: accents must be lighter to stay readable */
-.dark [class*="price"], .dark [class*="amount"] { color: #a5b4fc !important; }
+@media (min-width: 1024px) {
+  body .main-content.sidebar-expanded { margin-left: 232px; }
+  body .main-content.sidebar-collapsed { margin-left: 68px; }
+}
+@media (max-width: 1023px) {
+  body .main-content.sidebar-expanded, body .main-content.sidebar-collapsed { margin-left: 0; }
+  body .sidebar.collapsed { width: 232px; }
+}
+
+body .page-content {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 20px 20px 36px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+@media (max-width: 767px) { body .page-content { padding: 14px 12px 28px; } }
+body .page-content > * { width: 100%; }
+
+body .dashboard, body .users-page, body .payments-page, body .tariffs-manager-page,
+body .reading-manager-page, body .listening-manager-page, body .resources-page,
+body .system-logs-page, body .profile-page {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Sidebar ---------- */
+body .sidebar-logo { height: 56px; padding: 0 16px; display: flex; align-items: center; background: transparent !important; border-bottom: 1px solid var(--border); }
+body .sidebar-logo-content { background: transparent !important; }
+body .sidebar-logo-img { height: 28px; width: auto; max-width: 100%; border-radius: 4px; box-shadow: none; mix-blend-mode: normal; }
+body .dark .sidebar-logo-img { background: #fff; padding: 3px 6px; }
+body .sidebar-nav { padding: 10px 8px; overflow-y: auto; }
+body .sidebar-nav-list, body .sidebar-nav-group { display: flex; flex-direction: column; gap: 2px; }
+body .sidebar-section {
+  font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted-foreground); padding: 12px 10px 4px;
+}
+body .sidebar-section:first-child { padding-top: 2px; }
+body .sidebar.collapsed .sidebar-section { visibility: hidden; height: 10px; padding: 0; }
+body .sidebar-nav-item {
+  width: 100%; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left;
+  height: 36px; padding: 0 10px; border-radius: 6px; font-size: 13.5px; font-weight: 500;
+  color: var(--muted-foreground); background: none; box-shadow: none; border: 0; transform: none !important;
+}
+body .sidebar-nav-item:hover { background: var(--accent); color: var(--foreground); }
+body .sidebar-nav-item.active { background: #eef2ff; background-image: none !important; color: #3730a3; box-shadow: none; font-weight: 600; }
+body .dark .sidebar-nav-item.active { background: #1e1b4b; color: #a5b4fc; }
+body .sidebar-nav-item.active::before, body .sidebar-nav-item.active::after { display: none; }
+body .sidebar-nav-icon { width: 17px; height: 17px; }
+
+/* ---------- Header ---------- */
+body .header { height: 56px; background: var(--card); border-bottom: 1px solid var(--border); box-shadow: none; backdrop-filter: none !important; }
+body .header-actions button:hover { transform: none; }
+body .header-title { font-size: 14.5px; font-weight: 600; color: var(--foreground); }
+
+/* ---------- Page titles ---------- */
+body .page-title-section, body .page-header { margin-bottom: 16px; }
+body .page-title-section h1, body .page-header h1, body .dashboard-header h1 {
+  font-size: 20px; font-weight: 600; letter-spacing: -.02em; color: var(--foreground);
+}
+body .page-title-section p, body .page-header p, body .dashboard-header p { font-size: 13px; color: var(--muted-foreground); }
+
+/* ---------- Cards ---------- */
+body .card { border: 1px solid var(--border); border-radius: 8px; background: var(--card); box-shadow: none; }
+body .stat-card { border: 1px solid var(--border); border-radius: 8px; background: var(--card); box-shadow: none; padding: 14px 16px; }
+body .stat-card::before { display: none; }
+body .stat-card:hover { transform: none; border-color: var(--primary); }
+body .stat-title { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-foreground); }
+body .stat-main-value { font-size: 24px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+body .section-title h2 { font-size: 14.5px; font-weight: 600; }
+body .date-badge { border-radius: 4px; font-size: 12px; }
+
+/* ---------- Buttons & inputs ---------- */
+body .btn { border-radius: 6px; font-weight: 500; gap: 6px; }
+body .btn-outline { color: var(--foreground); background: transparent; border: 1px solid var(--border); }
+body .btn-outline:hover:not(:disabled) { background: var(--accent); border-color: var(--muted-foreground); }
+body button[class*="btn-primary"], body .btn-primary { background: var(--primary); color: #fff; border-radius: 6px; font-weight: 500; }
+body button[class*="btn-primary"]:hover, body .btn-primary:hover { background: #3730a3; }
+body input, body select, body textarea { border-radius: 6px; }
+body input:focus, body select:focus, body textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(67,56,202,.16); }
+
+/* ---------- Tables ---------- */
+body table { border-collapse: collapse; }
+body thead th { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-foreground); background: var(--muted); padding: 9px 12px; }
+body tbody td { padding: 10px 12px; }
+body tbody tr:hover { background: var(--accent); }
+
+/* ---------- Status badges (crisp) ---------- */
+body .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 4px; line-height: 1.4; white-space: nowrap; }
+body .pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+body .pill-success { background: rgba(21,128,61,.12); color: #15803d; }
+body .dark .pill-success { color: #4ade80; }
+body .pill-muted { background: var(--muted); color: var(--muted-foreground); }
+
+/* Flat override for oversized page-specific radii & blurs */
+body .modal-content, body .modal-card, body .user-detail-modal, body .payment-modal-content { border-radius: 8px !important; box-shadow: none !important; border: 1px solid var(--border); }
+body .modal-overlay, body .modal-backdrop { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(9, 9, 11, 0.65) !important; }
+body .badge, body .role-badge, body .status-badge { border-radius: 4px !important; }
+.dark [class*="price"], .dark [class*="amount"] { color: #a5b4fc; }
 .dark .stat-icon, .dark [class*="text-blue"], .dark [class*="text-indigo"] { color: #a5b4fc; }
+
+/* ---------- Umumiy sahifa sarlavhasi va qidiruv (sahifa CSS'lari lazy yuklanadi — global bo'lishi shart) ---------- */
+body .page-title-section { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+body .page-title-content { display: flex; align-items: center; gap: 12px; min-width: 0; }
+body .page-title-icon { width: 28px; height: 28px; flex-shrink: 0; color: var(--primary); }
+body .search-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; color: var(--muted-foreground); }
+body .search-bar > svg { flex-shrink: 0; }
+body .search-bar > input, body .search-bar > .input, body .search-bar > div:has(> input) { flex: 1; min-width: 0; }
+
+/* Bitta brand rang: qorong'i fonda indigo belgilar och tusda */
+body .dark .stat-icon-wrapper,
+body .dark .activity-icon { background: rgba(99, 102, 241, 0.16) !important; }
+body .dark .stat-icon-wrapper svg,
+body .dark .activity-icon svg,
+body .dark [class*="text-"][class*="stat"] { color: #a5b4fc !important; }

@@ -1,54 +1,53 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 :root {
-  --background: #f8f9fb;
-  --foreground: #0f172a;
+  --background: #f7f7f8;
+  --foreground: #18181b;
   --card: #ffffff;
-  --card-foreground: #0f172a;
-  --primary: #4f46e5;
+  --card-foreground: #18181b;
+  --primary: #4338ca;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
-  --destructive: #ef4444;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #4f46e5;
-  --radius: 0.5rem;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: #4338ca;
+  --radius: 6px;
 
-  /* Aliases: legacy page-CSS token names mapped to the design system.
-     Defined once with var() so they auto-resolve to the .dark values. */
+  /* Aliases: legacy page-CSS token names mapped to the design system. */
   --text-primary: var(--foreground);
   --text-secondary: var(--muted-foreground);
   --border-color: var(--border);
   --primary-color: var(--primary);
-  --primary-color-light: rgba(79, 70, 229, 0.12);
+  --primary-color-light: #eef2ff;
   --bg-primary: var(--background);
   --bg-secondary: var(--card);
   --bg-tertiary: var(--muted);
 }
 
 .dark {
-  --background: #0b0e14;
-  --foreground: #f8fafc;
-  --card: #141923;
-  --card-foreground: #f8fafc;
-  --primary: #4f46e5;
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --card: #111113;
+  --card-foreground: #f4f4f5;
+  --primary: #4338ca;
   --primary-foreground: #ffffff;
-  --secondary: #1e293b;
-  --secondary-foreground: #f8fafc;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #1b2130;
-  --accent-foreground: #f8fafc;
-  --destructive: #ef4444;
-  --destructive-foreground: #f8fafc;
-  --border: #232a3a;
-  --input: #1e293b;
+  --secondary: #18181b;
+  --secondary-foreground: #f4f4f5;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #18181b;
+  --accent-foreground: #f4f4f5;
+  --destructive: #dc2626;
+  --destructive-foreground: #f4f4f5;
+  --border: #27272a;
+  --input: #27272a;
   --ring: #4338ca;
+  --primary-color-light: #1e1b4b;
 }
 
 * {
@@ -100,7 +99,7 @@ input, textarea, select {
 
 /* Selection */
 ::selection {
-  background: rgba(79, 70, 229, 0.3);
+  background: rgba(67, 56, 202, 0.3);
   color: var(--foreground);
 }
 

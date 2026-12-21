@@ -241,10 +241,19 @@ export interface AdminDashboardPayments {
   pending_count: number;
 }
 
+export interface AdminDashboardContent {
+  reading: number;
+  listening: number;
+  writing: number;
+  articles: number;
+  vocabulary: number;
+}
+
 export interface AdminDashboardResponse {
   success: boolean;
   data: {
     overview: AdminDashboardOverview;
+    content: AdminDashboardContent;
     subscriptions: AdminDashboardSubscriptions;
     payments: AdminDashboardPayments;
   };

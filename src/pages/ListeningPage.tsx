@@ -8,6 +8,7 @@ import type { ListeningTest, PaginatedResponse } from '@/types';
 import { toast } from 'sonner';
 import ConfirmModal from '@/components/ui/ConfirmModal';
 import './ListeningPage.css';
+import { formatDate } from '@/lib/format';
 
 export default function ListeningPage() {
   const [tests, setTests] = useState<ListeningTest[]>([]);
@@ -145,7 +146,7 @@ export default function ListeningPage() {
         <div className="page-title-content">
           <Headphones className="page-title-icon" />
           <div>
-            <h1 className="page-title">Listening Test Manager</h1>
+            <h1 className="page-title">Listening testlar</h1>
             <p className="page-subtitle">Listening mock test uchun HTML fayllar yuklang</p>
           </div>
         </div>
@@ -157,7 +158,7 @@ export default function ListeningPage() {
           onClick={() => setShowForm(!showForm)}
         >
           <Plus className="collapse-icon" />
-          <span>Yangi Listening Test</span>
+          <span>Yangi Listening test</span>
         </button>
 
         {showForm && (
@@ -244,7 +245,7 @@ export default function ListeningPage() {
       </Card>
 
       <Card className="tests-section">
-        <h2 className="section-title">Mavjud Testlar ({tests.length})</h2>
+        <h2 className="section-title">Mavjud testlar ({tests.length})</h2>
         
         {fetchLoading ? (
           <div className="empty-state">
@@ -263,7 +264,7 @@ export default function ListeningPage() {
                 <div className="test-info">
                   <h3 className="test-title">{test.title}</h3>
                   <p className="test-date">
-                    {new Date(test.created_at).toLocaleDateString('uz-UZ')}
+                    {formatDate(test.created_at)}
                   </p>
                 </div>
                 <Button

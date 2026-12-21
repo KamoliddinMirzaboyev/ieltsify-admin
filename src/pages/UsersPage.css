@@ -4,12 +4,13 @@
 
 .users-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
   min-height: 70vh;
 }
 
 .users-list-section {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -35,7 +36,7 @@
   min-width: 720px;
   gap: 12px;
   padding: 14px 20px;
-  background: var(--bg-tertiary, #f9fafb);
+  background: var(--bg-tertiary, #fafafa);
   border-bottom: 1px solid var(--border-color);
   font-size: 12px;
   font-weight: 600;
@@ -57,7 +58,7 @@
 }
 
 .user-row:hover {
-  background: var(--bg-tertiary, #f9fafb);
+  background: var(--bg-tertiary, #fafafa);
 }
 
 .user-info {
@@ -105,8 +106,8 @@
 .role-badge {
   font-size: 11px;
   font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 20px;
+  padding: 2px 8px;
+  border-radius: 4px;
   white-space: nowrap;
 }
 
@@ -116,13 +117,13 @@
 }
 
 .role-admin {
-  background: #fef3c7;
-  color: #92400e;
+  background: #eef2ff;
+  color: #3730a3;
 }
 
 .role-super_admin {
-  background: #fce7f3;
-  color: #9d174d;
+  background: #eef2ff;
+  color: #3730a3;
 }
 
 .coin-balance {
@@ -134,8 +135,8 @@
 .sub-badge {
   font-size: 11px;
   font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 20px;
+  padding: 2px 8px;
+  border-radius: 4px;
 }
 
 .sub-badge.active {
@@ -207,10 +208,11 @@
 .detail-stat {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  background: var(--bg-tertiary, #f9fafb);
-  border-radius: 10px;
+  gap: 8px;
+  padding: 10px;
+  background: var(--bg-tertiary, #f4f4f5);
+  border: 1px solid var(--border);
+  border-radius: 6px;
 }
 
 .stat-icon {
@@ -246,9 +248,9 @@
 }
 
 .skill-tag {
-  font-size: 12px;
-  padding: 4px 12px;
-  border-radius: 20px;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
   background: #e0e7ff;
   color: #3730a3;
 }
@@ -299,8 +301,8 @@
 }
 
 .status-expired {
-  background: #f3f4f6;
-  color: #6b7280;
+  background: #f4f4f5;
+  color: #71717a;
 }
 
 .plan-name {
@@ -371,7 +373,7 @@
 /* Responsive */
 @media (max-width: 1024px) {
   .users-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   
   .user-detail-section {
@@ -383,3 +385,4 @@
    instead of hiding the coin/subscription controls. */.role-teacher { background: #e0e7ff; color: #3730a3; }
 .role-select { height: 34px; border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; background: var(--card); color: var(--foreground); }
 .page-title-section { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.users-page .user-date { white-space: nowrap; }

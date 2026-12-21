@@ -396,3 +396,10 @@ MIT License
 ---
 
 Made with ❤️ for IELTSIFY - Professional IELTS Learning Platform
+
+## Deployment (Cloudflare Pages)
+
+- Build command: `npm run build`, output directory: `dist`
+- Environment: `VITE_API_BASE_URL` — backend URL (e.g. `https://ieltsify-backend.onrender.com`)
+- `public/_redirects` (`/* /index.html 200`) makes deep links and F5 work on Cloudflare Pages.
+- `vercel.json` is a legacy file for an optional Vercel deploy; Cloudflare Pages ignores it.

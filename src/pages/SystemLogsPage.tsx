@@ -9,8 +9,32 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import './SystemLogsPage.css';
+import { formatDateTime } from '@/lib/format';
 
 type LogTab = 'admin-logs' | 'coin-transactions' | 'referrals';
+
+const TARGET_LABELS: Record<string, string> = {
+  user: 'Foydalanuvchi',
+  payment: "To'lov",
+  plan: 'Tarif',
+  subscription: 'Obuna',
+};
+
+/** Log metadata'sini odam o'qiydigan qismlarga aylantiradi (xom JSON o'rniga). */
+function describeMetadata(meta: unknown): string[] {
+  if (!meta || typeof meta !== 'object') return [];
+  const m = meta as Record<string, unknown>;
+  const parts: string[] = [];
+  if (typeof m.amount === 'number') parts.push(`${m.amount > 0 ? '+' : ''}${m.amount} coin`);
+  if (typeof m.role === 'string') parts.push(`Yangi rol: ${m.role}`);
+  if (typeof m.description === 'string' && m.description) parts.push(m.description);
+  if (typeof m.reason === 'string' && m.reason) parts.push(m.reason);
+  if (parts.length === 0) {
+    const rest = Object.entries(m).filter(([, v]) => v !== null && v !== '' && typeof v !== 'object');
+    parts.push(...rest.slice(0, 3).map(([k, v]) => `${k}: ${String(v)}`));
+  }
+  return parts;
+}
 
 export default function SystemLogsPage() {
   const [activeTab, setActiveTab] = useState<LogTab>('admin-logs');
@@ -81,11 +105,7 @@ export default function SystemLogsPage() {
     else if (activeTab === 'referrals') fetchTopReferrers();
   }, [activeTab, fetchAdminLogs, fetchCoinTransactions, fetchTopReferrers]);
 
-  const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString('uz-UZ', {
-      year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-    });
-  };
+  const formatDate = (date: string) => formatDateTime(date);
 
   const getActionLabel = (action: string) => {
     const labels: Record<string, string> = {
@@ -95,6 +115,12 @@ export default function SystemLogsPage() {
       'toggle_subscription': 'Obuna boshqaruvi',
       'approve_payment': 'To\'lov tasdiqlandi',
       'reject_payment': 'To\'lov rad etildi',
+      'coin_adjustment': 'Coin o\'zgartirildi',
+      'change_role': 'Rol o\'zgartirildi',
+      'update_role': 'Rol o\'zgartirildi',
+      'create_plan': 'Tarif yaratildi',
+      'update_plan': 'Tarif tahrirlandi',
+      'delete_plan': 'Tarif o\'chirildi',
     };
     return labels[action] || action;
   };
@@ -167,10 +193,12 @@ export default function SystemLogsPage() {
                       <span className="log-action">{getActionLabel(log.action)}</span>
                     </div>
                     <div className="log-meta">
-                      <span>Target: {log.target_type} / {log.target_id?.substring(0, 8)}...</span>
-                      {log.metadata && Object.keys(log.metadata).length > 0 && (
-                        <span className="log-metadata">{JSON.stringify(log.metadata).substring(0, 60)}</span>
+                      {log.target_type && (
+                        <span>{TARGET_LABELS[log.target_type] ?? log.target_type} #{String(log.target_id ?? '').substring(0, 8)}</span>
                       )}
+                      {describeMetadata(log.metadata).map((part, i) => (
+                        <span key={i} className="log-detail">{part}</span>
+                      ))}
                     </div>
                   </div>
                   <div className="log-time">{formatDate(log.created_at)}</div>

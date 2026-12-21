@@ -25,6 +25,7 @@ interface PaymentCounts {
 }
 import { toast } from "sonner";
 import "./PaymentsPage.css";
+import { formatDateTime } from '@/lib/format';
 
 type FilterStatus = "all" | "pending" | "approved" | "rejected";
 
@@ -120,15 +121,7 @@ export default function PaymentRequestsPage() {
     }
   };
 
-  const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString("uz-UZ", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  };
+  const formatDate = (date: string) => formatDateTime(date);
 
   const getStatusBadge = (status: string) => {
     const styles = {
